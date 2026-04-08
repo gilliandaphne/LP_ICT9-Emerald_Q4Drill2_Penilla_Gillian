@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 DRILL 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ff9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border: 3px solid #ff6b6b;
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        button:hover {
+            background-color: #ff5252;
+        }
+        
+        .result {
+            background-color: #ffe0e0;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 5px solid #ff6b6b;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .heat-index-value {
+            font-size: 40px;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .heat-index-label {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .warning {
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .caution {
+            background-color: #ffeb3b;
+            color: #333;
+        }
+        
+        .danger {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .safe {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .info {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Heat Index Checker </h1>
+        
+        <div class="input-group">
+            <label for="temp">Temparature (°C)</label>
+            <input type="number" id="temp" placeholder="Enter temperature" min="-50" max="60" step="0.1">
+        </div>
+        
+        <div class="input-group">
+            <label for="humidity">Humidity (%)</label>
+            <input type="number" id="humidity" placeholder="Enter humidity" min="0" max="100" step="0.1">
+        </div>
+        
+        <button onclick="calculateHeatIndex()">Calculate Heat Index</button>
+        
+        <div id="result" class="result">
+            <div class="heat-index-label">Heat Index</div>
+            <div class="heat-index-value" id="heatValue">--</div>
+            <div class="warning" id="warningBox"></div>
+            
+            <div class="info">
+                <p><strong>Note:</strong> Heat index is calculated using temperature and humidity. The higher the heat index, the hotter it feels.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function calculateHeatIndex() {
+            let temp = parseFloat(document.getElementById("temp").value);
+            let humid = parseFloat(document.getElementById("humidity").value);
+            
+            
+            if (isNaN(temp) || isNaN(humid)) {
+                alert("Please enter both tempreture and humidity");
+                return
+            }
+            
+            if (humid < 0 || humid > 100) {
+                alert("Humidity must be between 0 and 100%");
+                return
+            }
+            
+            
+            let heatIndex = temp + 0.5555 * (humid * (temp - 14.4) / 100)
+            
+            
+            heatIndex = Math.round(heatIndex * 100) / 10
+            
+            
+            document.getElementById("heatValue").textContent = heatIndex + "°C"
+            
+            
+            let levl;
+            if (heatIndex < 20) {
+                levl = 0;
+            } else if (heatIndex < 26) {
+                levl = 1;
+            } else if (heatIndex < 33) {
+                levl = 2;
+            } else if (heatIndex < 41) {
+                levl = 3;
+            } else {
+                levl = 4;
+            }
+            
+            
+            let mesage;
+            switch (levl) {
+                case 0:
+                    mesage = "Heat Index: " + temp + "°C\n\nSAFE - GOOD NICE WOW";
+                    break;
+                case 1:
+                    mesage = "Heat Index: " + heatIndex + "°C\n\nSAFE - MEHH GOOD"
+                    break;
+                case 2:
+                    mesage = "Heat Index: " + heatIndex + "°C\n\nCAUTION - CAREFUL OUT THERE YALL";
+                    break;
+                case 3:
+                    mesage = "Heat Index: " + heatIndex + "°C\n\nDANGER - RUNNN";
+                    break;
+                case 4:
+                    mesage = "Heat Index: " + heatIndex + "°C\n\nEXTREME DANGER - OH NOES";
+                    break
+            }
+            
+            alert(mesage)
+        }
+        
+        
+        document.getElementById("temp").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                calculateHeatIndex();
+            }
+        });
+        
+        document.getElementById("humidity").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                calculateHeatIndex();
+            }
+        })
+    </script>
+</body>
+</html>
